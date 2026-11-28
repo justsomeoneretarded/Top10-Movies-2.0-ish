@@ -183,6 +183,8 @@ def test_editorial_cache_migration_refreshes_stale_reviews_and_reuses_current_po
     films, script = cached_script()
     writer = Writer()
     def response_for_task(prompt, schema, **kwargs):
+        if "edits" in schema.get("properties", {}):
+            return {"edits": []}
         if "remove" in schema.get("properties", {}):
             return {"remove": []}
         return {"paragraphs": ["One horror show traps a teacher in a disappearing town. Here's the setup, without the big reveals."]}
