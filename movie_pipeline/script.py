@@ -448,6 +448,7 @@ class Writer:
         refreshed = refresh_availability(refreshed, films)
         package = refreshed.setdefault("package", {})
         package["script_policy_version"] = SCRIPT_POLICY_VERSION
+        package["episode_edit_receipt"] = getattr(self,"_episode_edit_receipt",{"status":"not_run"})
         if package.get("full_episode_edit_version") != 1:
             # A restored complete script predating the full-episode edit can
             # keep its good per-film drafts while adopting the new pass.
