@@ -183,6 +183,8 @@ def test_editorial_cache_migration_refreshes_stale_reviews_and_reuses_current_po
     films, script = cached_script()
     writer = Writer()
     def response_for_task(prompt, schema, **kwargs):
+        if "edits" in schema.get("properties", {}):
+            return {"edits": []}
         if "remove" in schema.get("properties", {}):
             return {"remove": []}
         return {"paragraphs": ["One horror show traps a teacher in a disappearing town. Here's the setup, without the big reveals."]}
@@ -190,11 +192,17 @@ def test_editorial_cache_migration_refreshes_stale_reviews_and_reuses_current_po
     result = writer.refresh_editorial("Top Horror Shows", "Casual", films, script)
     assert writer.ask.call_count >= 3
     assert result["package"]["script_policy_version"] == SCRIPT_POLICY_VERSION
+    assert result["package"]["episode_edit_receipt"]["status"] == "retained_no_edits"
     assert result["sections"][1]["paragraphs"] != script["sections"][1]["paragraphs"][:1]
     assert script["sections"][0]["paragraphs"] == [BAD_INTRO]
     writer.ask.reset_mock()
     assert writer.refresh_editorial("Top Horror Shows", "Casual", films, result) == result
     writer.ask.assert_not_called()
+
+    restored_writer = Writer()
+    restored_writer.ask = Mock(side_effect=AssertionError("A current script must not be edited again."))
+    assert restored_writer.refresh_editorial("Top Horror Shows", "Casual", films, result) == result
+    restored_writer.ask.assert_not_called()
 
 
 def test_editorial_repair_excludes_checked_availability_from_spoken_script():

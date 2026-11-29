@@ -36,7 +36,7 @@ def test_general_editor_can_shorten_far_beyond_old_percentage():
     assert len(short.split()) < len(draft[0].split())*.3
     prompt = writer.ask.call_args.args[0]
     assert "percentage" in prompt and "no minimum" in prompt
-    assert "fact-check" not in prompt.casefold() and "spoiler" not in prompt.casefold()
+    assert "partial cast/character list" in prompt  # source guidance, not a rejection gate
 
 
 def test_figures_names_and_plot_endings_are_not_factual_or_spoiler_gated():
@@ -46,7 +46,7 @@ def test_figures_names_and_plot_endings_are_not_factual_or_spoiler_gated():
     assert writer.narration("Top movies", "Tell the story", "rank 1", {"title": "Example"}, 100) == [draft]
     assert writer.ask.call_count == 1
     prompt = writer.ask.call_args.args[0].casefold()
-    assert "spoiler" not in prompt and "verified facts" not in prompt
+    assert "spoiler boundary" in prompt  # guidance may vary; the supplied complete take still passes
 
 
 def test_narration_uses_flexible_story_guidance_instead_of_rotating_templates():
@@ -250,7 +250,7 @@ def test_restored_script_runs_full_episode_edit_once_without_rewriting_reviews(m
 def test_restored_episode_retries_the_edit_after_failure_but_accepts_no_deletions(monkeypatch, first_response):
     from movie_pipeline import script as script_module, packaging
     writer = Writer()
-    writer.ask = Mock(side_effect=[first_response, {"remove": []}])
+    writer.ask = Mock(side_effect=[first_response, {"edits": []}])
     monkeypatch.setattr(script_module, "is_fallback_opening", lambda *a, **kw: False)
     monkeypatch.setattr(script_module, "_section_issue", lambda *a, **kw: False)
     monkeypatch.setattr(script_module, "_editorial_issue", lambda *a, **kw: False)
