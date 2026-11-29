@@ -3,11 +3,12 @@
   "description": "Build a varied countdown of complete stories that pull viewers into very different worlds: frontier survival in American Primeval, conflicting accounts in His & Hers, dangerous debts and New York nightlife in Black Rabbit, political ambition and assassination in Death by Lightning, and a personal murder investigation in Long Bright River. Make those differences the attraction. Explain each premise through people, decisions and consequences, then identify what makes that particular story worth watching. No AI slop, decorative adjectives, credit readouts, forced comparisons or identical review structures.\n\nChoose opening highlights from two or three titles with comparable urgency: a desperate escape, a threatening encounter, an explosive accusation or a discovery that changes the situation. Order the moments deliberately. Bridge changes in setting with compatible movement, emotional pressure and sound, while keeping each production’s identity clear.\n\nRead each rank and title alongside the banner, then let a compelling scene establish its world before the narration resumes. Use original dialogue and effects when they add something, allowing complete dramatic beats to land. Keep visual changes steady and purposeful; use still frames from the footage when a face or detail deserves attention. Maintain a restrained musical identity with smooth volume changes. Create varied thumbnail compositions around verified characters, visible stakes and strong expressions rather than crowded poster collages.",
   "movies": "American Primeval (2025); His & Hers (2026); Black Rabbit (2025); Death by Lightning (2025); Long Bright River (2025)",
   "content_type": "Shows",
-  "narrator": "Warguy",
+  "narrator": "Kit Laser",
   "tts_model": "original",
   "duration_minutes": "Auto",
   "try_4k": true,
-  "request_id": "five-watchlists-20261129T202728Z-4",
+  "request_id": "five-watchlists-20261129T202728Z-4-kit-laser",
   "batch_id": "five-watchlists-20261129T202728Z",
-  "input_set": 4
+  "input_set": 4,
+  "replaces_run_id": "46306932208"
 }
