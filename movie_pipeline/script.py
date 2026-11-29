@@ -448,12 +448,13 @@ class Writer:
         refreshed = refresh_availability(refreshed, films)
         package = refreshed.setdefault("package", {})
         package["script_policy_version"] = SCRIPT_POLICY_VERSION
-        package["episode_edit_receipt"] = getattr(self,"_episode_edit_receipt",{"status":"not_run"})
+        package.setdefault("episode_edit_receipt", {"status": "not_run"})
         if package.get("full_episode_edit_version") != 1:
             # A restored complete script predating the full-episode edit can
             # keep its good per-film drafts while adopting the new pass.
             self._episode_edit_succeeded = False
             refreshed["sections"] = self.episode_edit(title, brief, refreshed.get("sections", []))
+            package["episode_edit_receipt"] = deepcopy(getattr(self, "_episode_edit_receipt", {"status": "not_run"}))
             if self._episode_edit_succeeded:
                 package["full_episode_edit_version"] = 1
         return refreshed
@@ -1063,6 +1064,7 @@ class Writer:
         if getattr(self, "_episode_edit_succeeded", False):
             package["full_episode_edit_version"] = 1
         package["script_policy_version"] = SCRIPT_POLICY_VERSION
+        package["episode_edit_receipt"] = deepcopy(getattr(self, "_episode_edit_receipt", {"status": "not_run"}))
         if plan:
             package["episode_plan"] = plan
         from .packaging import refresh_availability
