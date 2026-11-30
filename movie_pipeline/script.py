@@ -458,7 +458,8 @@ class Writer:
             if self._episode_edit_succeeded:
                 package["full_episode_edit_version"] = 1
         from .story_review import review_script
-        return review_script(self, title, brief, films, refreshed)
+        return review_script(self, title, brief, films, refreshed,
+                             allow_model=package.get("full_episode_edit_version") == 1)
 
     def ask(self, prompt: str, schema: dict, *, temperature: float = 0.65, num_ctx: int = 8192, num_predict: int = 2300) -> dict:
         response = requests.post(self.url + "/api/chat", json={
