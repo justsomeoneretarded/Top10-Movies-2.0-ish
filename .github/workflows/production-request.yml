@@ -49,79 +49,8 @@ jobs:
                   output.write(key+"="+json.dumps(request[key],ensure_ascii=False)+"\n")
           print("Validated request:",request["title"])
           PY
-
-  cancel_replaced:
-    name: Cancel only the replaced Warguy request
-    needs: request
-    runs-on: ubuntu-24.04
-    timeout-minutes: 4
-    permissions:
-      contents: read
-      actions: write
-    steps:
-      - name: Cancel the superseded run before queuing its replacement
-        env:
-          VOICE_SWITCH_TOKEN: ${{ github.token }}
-        shell: bash
-        run: |
-          python3 - <<'PY'
-          import json
-          import os
-          import time
-          import urllib.error
-          import urllib.request
-
-          repository = os.environ["GITHUB_REPOSITORY"]
-          expected_repository = "justsomeoneretarded/Top10-Movies-2.0-ish"
-          run_id = 46306932208
-          expected_sha = "087c2bf0903171c9128e1f96408c17d695c3718f"
-          if repository != expected_repository:
-              raise SystemExit("Unexpected repository; no cancellation sent.")
-
-          endpoint = f"https://api.github.com/repos/{repository}/actions/runs/{run_id}"
-          def api(method, url):
-              request = urllib.request.Request(
-                  url,
-                  data=b"" if method == "POST" else None,
-                  method=method,
-                  headers={
-                      "Authorization": "Bearer " + os.environ["VOICE_SWITCH_TOKEN"],
-                      "Accept": "application/vnd.github+json",
-                      "X-GitHub-Api-Version": "2022-11-28",
-                      "User-Agent": "approved-narrator-replacement",
-                  },
-              )
-              with urllib.request.urlopen(request, timeout=30) as response:
-                  body = response.read()
-                  return json.loads(body) if body else {}
-
-          previous = api("GET", endpoint)
-          if (previous.get("head_sha") != expected_sha
-                  or previous.get("path") != ".github/workflows/production-request.yml"
-                  or previous.get("head_branch") != "production-requests"):
-              raise SystemExit("Superseded run identity mismatch; no cancellation sent.")
-          if previous.get("status") == "completed":
-              print("Superseded run is already terminal:", previous.get("conclusion"))
-              raise SystemExit(0)
-          if previous.get("status") not in {"queued", "pending", "waiting", "requested", "in_progress"}:
-              raise SystemExit("Unexpected run state; no cancellation sent.")
-
-          try:
-              api("POST", endpoint + "/cancel")
-          except urllib.error.HTTPError as error:
-              if error.code != 409 or api("GET", endpoint).get("status") != "completed":
-                  raise SystemExit(f"Cancellation rejected with HTTP {error.code}.")
-          for _ in range(24):
-              status = api("GET", endpoint)
-              if status.get("status") == "completed":
-                  print("Superseded run stopped:", status.get("conclusion"))
-                  break
-              time.sleep(2)
-          else:
-              raise SystemExit("Cancellation is not yet confirmed; replacement production remains blocked.")
-          PY
   produce:
-    needs: [request, cancel_replaced]
+    needs: request
     uses: ./.github/workflows/generate-video.yml
     secrets: inherit
     with:
