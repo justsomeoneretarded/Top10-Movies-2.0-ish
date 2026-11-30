@@ -16,6 +16,7 @@ jobs:
     env:
       EVIDENCE_JOB_HASH: 'a374f33ad2b0634f1364'
       SCENE_DESCRIPTIONS: 'false'
+      EVIDENCE_EXPECT_PROMO_AT: '36.9'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
