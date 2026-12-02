@@ -7,10 +7,10 @@
   "tts_model": "original",
   "duration_minutes": "Auto",
   "try_4k": true,
-  "request_id": "recovered-watchlists-20261130161004Z-Top10-Movies-2.0-ish",
-  "batch_id": "recovered-watchlists-20261130161004Z",
+  "request_id": "parallel-stages-20261202-crime-miniseries",
+  "batch_id": "parallel-stages-validation-20261202",
   "input_set": 3,
-  "previous_batch_id": "five-watchlists-20261129T202728Z",
-  "restart_of_run": 46306825504,
-  "validated_code_commit": "74664b2f44f4f6c4db5a1cf2660cde1d6f9b567c"
+  "previous_batch_id": "recovered-watchlists-20261130161004Z",
+  "restart_of_run": 46458893161,
+  "validated_code_commit": "2326d47987dcbf47983a7666f09545f837b44330"
 }
