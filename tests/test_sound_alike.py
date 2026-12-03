@@ -25,6 +25,8 @@ import pytest
     ("Number 3: Plane.", "Number three, plain."),
     ("Number 4: Sole.", "Number four, soul."),
     ("Number 1: Night.", "Number one, knight."),
+    ("Number 6: The Payer.", "Number six, the pair."),
+    ("Number 7: Layer.", "Number seven, lair."),
 ])
 def test_dictionary_homophones_keep_complete_rank_announcements(expected, heard):
     result = speech_check(expected, [{"start": 0, "end": 2.8, "text": heard}])
